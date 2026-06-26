@@ -1,0 +1,480 @@
+@prefix : <http://uva.thesis/ontologies/income#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://uva.thesis/ontologies/income#> .
+
+<http://uva.thesis/ontologies/income> rdf:type owl:Ontology .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+
+###  http://uva.thesis/ontologies/income#PersonProperties
+
+:PersonProperties rdf:type owl:ObjectProperty .
+
+
+###  http://uva.thesis/ontologies/income#IncomeProperties
+
+:IncomeProperties rdf:type owl:ObjectProperty .
+
+
+###  http://uva.thesis/ontologies/income#AmountProperties
+
+:AmountProperties rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf owl:topObjectProperty .
+
+
+###  http://uva.thesis/ontologies/income#OccupationProperties
+
+:OccupationProperties rdf:type owl:ObjectProperty .
+
+
+###  http://uva.thesis/ontologies/income#StatusProperties
+
+:StatusProperties rdf:type owl:ObjectProperty .
+
+
+###  http://uva.thesis/ontologies/income#SupportTypeProperties
+
+:SupportTypeProperties rdf:type owl:ObjectProperty .
+
+
+###  http://uva.thesis/ontologies/income#hasIncome
+
+:hasIncome rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf :PersonProperties ;
+           rdfs:domain :Person ;
+           rdfs:range :Income .
+
+
+###  http://uva.thesis/ontologies/income#hasAmount
+
+:hasAmount rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf :IncomeProperties ;
+           rdfs:domain :Income ;
+           rdfs:range :Amount .
+
+
+###  http://uva.thesis/ontologies/income#hasOccupation
+
+:hasOccupation rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :IncomeProperties ;
+               rdfs:domain :Income ;
+               rdfs:range :Occupation .
+
+
+###  http://uva.thesis/ontologies/income#hasStatus
+
+:hasStatus rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf :IncomeProperties ;
+           rdfs:domain :Income ;
+           rdfs:range :Status .
+
+
+###  http://uva.thesis/ontologies/income#hasSupportType
+
+:hasSupportType rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf :IncomeProperties ;
+                rdfs:domain :Income ;
+                rdfs:range :SupportType .
+
+
+###  http://uva.thesis/ontologies/income#hasTimePeriod
+
+:hasTimePeriod rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :IncomeProperties ;
+               rdfs:domain :Income ;
+               rdfs:range :TimePeriod .
+
+
+###  http://uva.thesis/ontologies/income#hasStudySupport
+
+:hasStudySupport rdf:type owl:ObjectProperty ;
+                 rdfs:subPropertyOf :hasSupportType ;
+                 rdfs:domain :Income ;
+                 rdfs:range :StudySupport .
+
+
+###  http://uva.thesis/ontologies/income#hasWorkSupport
+
+:hasWorkSupport rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf :hasSupportType ;
+                rdfs:domain :Income ;
+                rdfs:range :WorkSupport .
+
+
+###  http://uva.thesis/ontologies/income#hasAmountType
+
+:hasAmountType rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :AmountProperties ;
+               rdfs:domain :Amount ;
+               rdfs:range :AmountType .
+
+
+###  http://uva.thesis/ontologies/income#hasCurrency
+
+:hasCurrency rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf :AmountProperties ;
+             rdfs:domain :Amount ;
+             rdfs:range :Currency .
+
+
+###  http://uva.thesis/ontologies/income#hasPaymentFrequency
+
+:hasPaymentFrequency rdf:type owl:ObjectProperty ;
+                     rdfs:subPropertyOf :AmountProperties ;
+                     rdfs:domain :Amount ;
+                     rdfs:range :PaymentFrequency .
+
+
+###  http://uva.thesis/ontologies/income#hasOccupationType
+
+:hasOccupationType rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf :OccupationProperties ;
+                   rdfs:domain :Occupation ;
+                   rdfs:range :OccupationType .
+
+
+###  http://uva.thesis/ontologies/income#hasStatusType
+
+:hasStatusType rdf:type owl:ObjectProperty ;
+               rdfs:subPropertyOf :StatusProperties ;
+               rdfs:domain :Status ;
+               rdfs:range :StatusType .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+
+###  http://uva.thesis/ontologies/income#PersonDataProperties
+
+:PersonDataProperties rdf:type owl:DatatypeProperty ;
+                      rdfs:subPropertyOf owl:topDataProperty .
+
+
+###  http://uva.thesis/ontologies/income#TimeProperties
+
+:TimeProperties rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty .
+
+
+###  http://uva.thesis/ontologies/income#AmountProperty
+
+:AmountProperty rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty .
+
+
+###  http://uva.thesis/ontologies/income#hasId
+
+:hasId rdf:type owl:DatatypeProperty ;
+       rdfs:subPropertyOf :PersonDataProperties ;
+       rdfs:domain :Person ;
+       rdfs:range xsd:string .
+
+
+###  http://uva.thesis/ontologies/income#hasName
+
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf :PersonDataProperties ;
+         rdfs:domain :Person ;
+         rdfs:range xsd:string .
+
+
+###  http://uva.thesis/ontologies/income#hasStartDate
+
+:hasStartDate rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf :TimeProperties ;
+              rdfs:domain :TimePeriod ;
+              rdfs:range xsd:date .
+
+
+###  http://uva.thesis/ontologies/income#hasEndDate
+
+:hasEndDate rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf :TimeProperties ;
+            rdfs:domain :TimePeriod ;
+            rdfs:range xsd:date .
+
+
+###  http://uva.thesis/ontologies/income#hasValue
+
+:hasValue rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf :AmountProperty ;
+          rdfs:domain :Amount ;
+          rdfs:range xsd:decimal .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+
+###  http://uva.thesis/ontologies/income#Person
+
+:Person rdf:type owl:Class ;
+        rdfs:comment "A natural person — a citizen who interacts with public-sector services and may be the subject of one or more income records across different authorities." ;
+        rdfs:label "Person" .
+
+
+###  http://uva.thesis/ontologies/income#Income
+
+:Income rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasStatus ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Status ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasSupportType ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :SupportType ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasAmount ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Amount ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasTimePeriod ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :TimePeriod ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasOccupation ;
+                          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Occupation ] ;
+        rdfs:comment "An income record — a financial entitlement or payment that a Person receives from a public authority, characterised by a support type, amount, status, occupation context, and time period." ;
+        rdfs:label "Income" .
+
+
+###  http://uva.thesis/ontologies/income#Amount
+
+:Amount rdf:type owl:Class ;
+        rdfs:subClassOf [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasCurrency ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :Currency ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasPaymentFrequency ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onClass :PaymentFrequency ] ,
+                        [ rdf:type owl:Restriction ;
+                          owl:onProperty :hasValue ;
+                          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                          owl:onDataRange xsd:decimal ] ;
+        rdfs:comment "A sum of money expressed as a numeric value in a specific currency, with a defined frequency (e.g., per month, per week, or as a total). Used to represent the financial value associated with an Income." ;
+        rdfs:label "Amount" .
+
+
+###  http://uva.thesis/ontologies/income#AmountType
+
+:AmountType rdf:type owl:Class ;
+            rdfs:comment "The gross/net classification of an Amount (e.g., Gross, Net)." ;
+            rdfs:label "Amount Type" .
+
+
+###  http://uva.thesis/ontologies/income#Currency
+
+:Currency rdf:type owl:Class ;
+          rdfs:comment "The currency in which an Amount is expressed (e.g., SEK)." ;
+          rdfs:label "Currency" .
+
+
+###  http://uva.thesis/ontologies/income#PaymentFrequency
+
+:PaymentFrequency rdf:type owl:Class ;
+                  rdfs:comment "The frequency at which an Amount is paid (e.g., Monthly, Weekly, Total)." ;
+                  rdfs:label "Payment Frequency" .
+
+
+###  http://uva.thesis/ontologies/income#Occupation
+
+:Occupation rdf:type owl:Class ;
+            rdfs:comment "The Person's primary activity status during the period of an Income — for example, job-seeker or student. May be explicitly recorded or inferred from source system fields." ;
+            rdfs:label "Occupation" .
+
+
+###  http://uva.thesis/ontologies/income#OccupationType
+
+:OccupationType rdf:type owl:Class ;
+                rdfs:subClassOf :Occupation ;
+                rdfs:comment "An enumerated type of Occupation (e.g., JobSeeker, Student)." ;
+                rdfs:label "Occupation Type" .
+
+
+###  http://uva.thesis/ontologies/income#Status
+
+:Status rdf:type owl:Class ;
+        rdfs:comment "The state of an Income record — for example, active, inactive, approved, initiated, or planned. Reflects the lifecycle of the support or decision in the source authority's system." ;
+        rdfs:label "Status" .
+
+
+###  http://uva.thesis/ontologies/income#StatusType
+
+:StatusType rdf:type owl:Class ;
+            rdfs:subClassOf :Status ;
+            rdfs:comment "An enumerated type of Status (e.g., Active, Inactive, Approved, Initiated, Planned)." ;
+            rdfs:label "Status Type" .
+
+
+###  http://uva.thesis/ontologies/income#SupportType
+
+:SupportType rdf:type owl:Class ;
+             rdfs:comment "The category of financial support a Person receives, such as activity support, study grant, or study loan. Reflects the legal or administrative classification used by the granting authority." ;
+             rdfs:label "Support Type" .
+
+
+###  http://uva.thesis/ontologies/income#StudySupport
+
+:StudySupport rdf:type owl:Class ;
+              rdfs:subClassOf :SupportType ;
+              owl:disjointWith :WorkSupport ;
+              rdfs:comment "A SupportType related to educational funding (e.g., study grant, study loan)." ;
+              rdfs:label "Study Support" .
+
+
+###  http://uva.thesis/ontologies/income#WorkSupport
+
+:WorkSupport rdf:type owl:Class ;
+             rdfs:subClassOf :SupportType ;
+             rdfs:comment "A SupportType related to employment or job-seeking (e.g., activity support)." ;
+             rdfs:label "Work Support" .
+
+
+###  http://uva.thesis/ontologies/income#TimePeriod
+
+:TimePeriod rdf:type owl:Class ;
+            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasStartDate ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:date ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasEndDate ;
+                              owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:date ] ;
+            rdfs:comment "A bounded interval of time defined by a start date and an end date. Used to express the duration over which an Income is valid, paid, or approved." ;
+            rdfs:label "Time Period" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+
+###  http://uva.thesis/ontologies/income#Active
+
+:Active rdf:type owl:NamedIndividual ,
+                 :StatusType ;
+        rdfs:label "Active"@en .
+
+
+###  http://uva.thesis/ontologies/income#Inactive
+
+:Inactive rdf:type owl:NamedIndividual ,
+                   :StatusType ;
+          rdfs:label "Inactive"@en .
+
+
+###  http://uva.thesis/ontologies/income#Approved
+
+:Approved rdf:type owl:NamedIndividual ,
+                   :StatusType ;
+          rdfs:label "Approved"@en .
+
+
+###  http://uva.thesis/ontologies/income#Initiated
+
+:Initiated rdf:type owl:NamedIndividual ,
+                    :StatusType ;
+           rdfs:label "Initiated"@en .
+
+
+###  http://uva.thesis/ontologies/income#Planned
+
+:Planned rdf:type owl:NamedIndividual ,
+                  :StatusType ;
+         rdfs:label "Planned"@en .
+
+
+###  http://uva.thesis/ontologies/income#JobSeeker
+
+:JobSeeker rdf:type owl:NamedIndividual ,
+                    :OccupationType ;
+           rdfs:label "Job Seeker"@en .
+
+
+###  http://uva.thesis/ontologies/income#Student
+
+:Student rdf:type owl:NamedIndividual ,
+                  :OccupationType ;
+         rdfs:label "Student"@en .
+
+
+###  http://uva.thesis/ontologies/income#ActivitySupport
+
+:ActivitySupport rdf:type owl:NamedIndividual ,
+                          :WorkSupport ;
+                 rdfs:label "Activity Support"@en .
+
+
+###  http://uva.thesis/ontologies/income#StudyGrant
+
+:StudyGrant rdf:type owl:NamedIndividual ,
+                     :StudySupport ;
+            rdfs:label "Study Grant"@en .
+
+
+###  http://uva.thesis/ontologies/income#StudyLoan
+
+:StudyLoan rdf:type owl:NamedIndividual ,
+                    :StudySupport ;
+           rdfs:label "Study Loan"@en .
+
+
+###  http://uva.thesis/ontologies/income#Gross
+
+:Gross rdf:type owl:NamedIndividual ,
+                :AmountType ;
+       rdfs:label "Gross"@en .
+
+
+###  http://uva.thesis/ontologies/income#Net
+
+:Net rdf:type owl:NamedIndividual ,
+              :AmountType ;
+     rdfs:label "Net"@en .
+
+
+###  http://uva.thesis/ontologies/income#SEK
+
+:SEK rdf:type owl:NamedIndividual ,
+              :Currency ;
+     rdfs:label "SEK"@en .
+
+
+###  http://uva.thesis/ontologies/income#Monthly
+
+:Monthly rdf:type owl:NamedIndividual ,
+                  :PaymentFrequency ;
+         rdfs:label "Monthly"@en .
+
+
+###  http://uva.thesis/ontologies/income#Weekly
+
+:Weekly rdf:type owl:NamedIndividual ,
+                 :PaymentFrequency ;
+        rdfs:label "Weekly"@en .
+
+
+###  http://uva.thesis/ontologies/income#Total
+
+:Total rdf:type owl:NamedIndividual ,
+                :PaymentFrequency ;
+       rdfs:label "Total"@en .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

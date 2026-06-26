@@ -1,0 +1,136 @@
+================================================================
+  SupportType transformer — 20000421-1234 (Jane Doe)
+================================================================
+
+[TRANSFORMER] Starting SupportType transformation
+[TRANSFORMER] Person ID: 20000421-1234
+[TRANSFORMER] Data directory: /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/data/synthetic
+[TRANSFORMER] No mappings passed in. Loading mapping file: /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/semantic_specification/mappings.json
+[TRANSFORMER] SupportType rules received: 7
+[TRANSFORMER] Source files to transform: 7
+[TRANSFORMER] Reading file: af_benefit_type_decision.csv
+[TRANSFORMER] Found row for person in af_benefit_type_decision.csv, row 0
+[TRANSFORMER] Created SupportType: 'Activity support' -> ActivitySupport
+[TRANSFORMER] Reading file: csn_approved_amounts.csv
+[TRANSFORMER] Found row for person in csn_approved_amounts.csv, row 0
+[TRANSFORMER] Created SupportType: 'GRUNDB' -> StudyGrant
+[TRANSFORMER] Found row for person in csn_approved_amounts.csv, row 1
+[TRANSFORMER] Created SupportType: 'GRUNDL' -> StudyLoan
+[TRANSFORMER] Reading file: csn_grant_decision.csv
+[TRANSFORMER] Found row for person in csn_grant_decision.csv, row 0
+[TRANSFORMER] Created SupportType: 'GRUNDB' -> StudyGrant
+[TRANSFORMER] Reading file: csn_study_support_case.csv
+[TRANSFORMER] Found row for person in csn_study_support_case.csv, row 0
+[TRANSFORMER] Created SupportType: 'student_grant' -> StudyGrant
+[TRANSFORMER] Reading file: fk_case.csv
+[TRANSFORMER] Found row for person in fk_case.csv, row 0
+[TRANSFORMER] Created SupportType: 'FK:AS' -> ActivitySupport
+[TRANSFORMER] Reading file: fk_payment.csv
+[TRANSFORMER] Found row for person in fk_payment.csv, row 0
+[TRANSFORMER] Created SupportType: 'DAG' -> ActivitySupport
+[TRANSFORMER] Found row for person in fk_payment.csv, row 1
+[TRANSFORMER] Duplicate resolved SupportType skipped: fk_payment.csv.payment_benefit_type='DAG' -> ActivitySupport
+[TRANSFORMER] Found row for person in fk_payment.csv, row 2
+[TRANSFORMER] Duplicate resolved SupportType skipped: fk_payment.csv.payment_benefit_type='DAG' -> ActivitySupport
+[TRANSFORMER] Found row for person in fk_payment.csv, row 3
+[TRANSFORMER] Duplicate resolved SupportType skipped: fk_payment.csv.payment_benefit_type='DAG' -> ActivitySupport
+[TRANSFORMER] Reading file: fk_period_benefit_decision.csv
+[TRANSFORMER] Found row for person in fk_period_benefit_decision.csv, row 0
+[TRANSFORMER] Created SupportType: 'Activity support' -> ActivitySupport
+[TRANSFORMER] Finished. Created 8 SupportType object(s).
+
+  Transformer JSON output:
+{
+  "concept": "SupportType",
+  "resolved_count": 8,
+  "support_types": [
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "Activity support",
+      "source_description": null,
+      "source_field": "benefit_type",
+      "source_file": "af_benefit_type_decision.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "af.benefit_type.activity_support",
+      "mapping_rationale": "AF benefit type decisions describe the type of labour-market benefit. The field itself places the record in WorkSupport. Any value in this field is evidence for ActivitySupport — no value-level disambiguation is required."
+    },
+    {
+      "support_type": "StudyGrant",
+      "support_group": "StudySupport",
+      "source_value": "GRUNDB",
+      "source_description": null,
+      "source_field": "amount_type_code",
+      "source_file": "csn_approved_amounts.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "csn.approved_amounts.amount_type",
+      "mapping_rationale": "CSN approved amounts are divided by amount type. The field places the record in StudySupport. GRUNDB represents the grant component and maps to StudyGrant; GRUNDL represents the loan component and maps to StudyLoan."
+    },
+    {
+      "support_type": "StudyLoan",
+      "support_group": "StudySupport",
+      "source_value": "GRUNDL",
+      "source_description": null,
+      "source_field": "amount_type_code",
+      "source_file": "csn_approved_amounts.csv",
+      "source_record_id": "row1",
+      "mapping_rule_id": "csn.approved_amounts.amount_type",
+      "mapping_rationale": "CSN approved amounts are divided by amount type. The field places the record in StudySupport. GRUNDB represents the grant component and maps to StudyGrant; GRUNDL represents the loan component and maps to StudyLoan."
+    },
+    {
+      "support_type": "StudyGrant",
+      "support_group": "StudySupport",
+      "source_value": "GRUNDB",
+      "source_description": null,
+      "source_field": "grant_code",
+      "source_file": "csn_grant_decision.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "csn.grant_decision.grant_code",
+      "mapping_rationale": "CSN grant decision records use grant codes to identify the study-support component. The field places the record in StudySupport. GRUNDB maps to StudyGrant and GRUNDL maps to StudyLoan."
+    },
+    {
+      "support_type": "StudyGrant",
+      "support_group": "StudySupport",
+      "source_value": "student_grant",
+      "source_description": null,
+      "source_field": "support_type",
+      "source_file": "csn_study_support_case.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "csn.study_case.support_type",
+      "mapping_rationale": "CSN study support cases explicitly describe the type of study support. The field places the record in StudySupport. The raw value determines the specific type: grant-like values map to StudyGrant, loan-like values map to StudyLoan."
+    },
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "FK:AS",
+      "source_description": null,
+      "source_field": "benefit_group_code",
+      "source_file": "fk_case.csv",
+      "source_record_id": "case_id:FK-AS-20250000",
+      "mapping_rule_id": "fk.case.activity_support",
+      "mapping_rationale": "All records in fk_case.csv represent FK activity support cases. The field itself places the record in WorkSupport. Any value in benefit_group_code is interpreted as evidence for ActivitySupport."
+    },
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "DAG",
+      "source_description": null,
+      "source_field": "payment_benefit_type",
+      "source_file": "fk_payment.csv",
+      "source_record_id": "case_id:FK-AS-20250000",
+      "mapping_rule_id": "fk.payment.activity_support",
+      "mapping_rationale": "FK payment records identify the benefit type connected to the payment. The field places the record in WorkSupport. Any activity support value maps to ActivitySupport."
+    },
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "Activity support",
+      "source_description": null,
+      "source_field": "period_benefit_type",
+      "source_file": "fk_period_benefit_decision.csv",
+      "source_record_id": "case_id:FK-AS-20250000",
+      "mapping_rule_id": "fk.period_decision.activity_support",
+      "mapping_rationale": "FK period benefit decisions identify the specific benefit type. The field places the record in WorkSupport. Any activity support value maps to ActivitySupport."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[MATCHER] Running SupportType Reasoner first...
+[REASONER] Scanning folder: /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/data/synthetic
+[REASONER] Looking for person_id: 20000421-1234
+[REASONER] CSV files found: 12
+[REASONER] Reading file: af_activity_report.csv
+[REASONER] Rows for person in af_activity_report.csv: 4
+[REASONER] Reading file: af_benefit_type_decision.csv
+[REASONER] Rows for person in af_benefit_type_decision.csv: 1
+[REASONER] ACCEPTED: af_benefit_type_decision.csv.benefit_type confidence=0.95 role=primary_mapping_field
+[REASONER] Reading file: af_job_seeker_status.csv
+[REASONER] Rows for person in af_job_seeker_status.csv: 1
+[REASONER] Reading file: csn_applied_period.csv
+[REASONER] Rows for person in csn_applied_period.csv: 1
+[REASONER] CONTEXT: csn_applied_period.csv.loan_applied confidence=0.04 role=context_field
+[REASONER] Reading file: csn_approved_amounts.csv
+[REASONER] Rows for person in csn_approved_amounts.csv: 2
+[REASONER] ACCEPTED: csn_approved_amounts.csv.amount_type_code confidence=0.95 role=primary_mapping_field
+[REASONER] CONTEXT: csn_approved_amounts.csv.amount_type_label confidence=0.37 role=descriptor_field
+[REASONER] Reading file: csn_approved_period.csv
+[REASONER] Rows for person in csn_approved_period.csv: 1
+[REASONER] Reading file: csn_grant_decision.csv
+[REASONER] Rows for person in csn_grant_decision.csv: 1
+[REASONER] ACCEPTED: csn_grant_decision.csv.grant_code confidence=0.95 role=primary_mapping_field
+[REASONER] CONTEXT: csn_grant_decision.csv.amount_type_label confidence=0.37 role=descriptor_field
+[REASONER] Reading file: csn_study_support_case.csv
+[REASONER] Rows for person in csn_study_support_case.csv: 2
+[REASONER] ACCEPTED: csn_study_support_case.csv.support_type confidence=0.95 role=primary_mapping_field
+[REASONER] CONTEXT: csn_study_support_case.csv.support_form_code confidence=0.72 role=context_field
+[REASONER] CONTEXT: csn_study_support_case.csv.support_form_label confidence=0.09 role=descriptor_field
+[REASONER] CONTEXT: csn_study_support_case.csv.case_status confidence=0.04 role=evidence_field
+[REASONER] Reading file: fk_activity_support_details.csv
+[REASONER] Rows for person in fk_activity_support_details.csv: 1
+[REASONER] CONTEXT: fk_activity_support_details.csv.measure_code confidence=0.04 role=context_field
+[REASONER] CONTEXT: fk_activity_support_details.csv.measure_description confidence=0.0 role=descriptor_field
+[REASONER] Reading file: fk_case.csv
+[REASONER] Rows for person in fk_case.csv: 1
+[REASONER] ACCEPTED: fk_case.csv.benefit_group_code confidence=0.95 role=primary_mapping_field
+[REASONER] Reading file: fk_payment.csv
+[REASONER] Rows for person in fk_payment.csv: 4
+[REASONER] ACCEPTED: fk_payment.csv.payment_benefit_type confidence=0.86 role=primary_mapping_field
+[REASONER] Reading file: fk_period_benefit_decision.csv
+[REASONER] Rows for person in fk_period_benefit_decision.csv: 1
+[REASONER] ACCEPTED: fk_period_benefit_decision.csv.period_benefit_type confidence=0.95 role=primary_mapping_field
+[REASONER] Finished. Accepted fields: 7
+[REASONER] Review fields: 0
+[REASONER] Context/evidence fields: 8
+[REASONER] Rejected fields: 57
+[MATCHER] Reasoner accepted fields: 7
+[MATCHER] Mapping rules loaded: 7
+================================================================
+SupportType matcher
+================================================================
+
+Summary:
+  Reasoner fields:       7
+  Matched fields:        7
+  Unmatched fields:      0
+  Mapping rules checked: 7
+
+Matched fields:
+  - af_benefit_type_decision.csv.benefit_type → SupportType rules=1 confidence=0.95
+    field → WorkSupport (group); any value → ActivitySupport (type)
+  - csn_approved_amounts.csv.amount_type_code → SupportType rules=1 confidence=0.95
+    field → StudySupport (group); value map: grundb → StudyGrant, grundl → StudyLoan
+  - csn_grant_decision.csv.grant_code → SupportType rules=1 confidence=0.95
+    field → StudySupport (group); value map: grundb → StudyGrant, grundl → StudyLoan
+  - csn_study_support_case.csv.support_type → SupportType rules=1 confidence=0.95
+    field → StudySupport (group); value map: student_grant → StudyGrant, study_grant → StudyGrant, grant → StudyGrant, student_loan → StudyLoan, study_loan → StudyLoan, loan → StudyLoan
+  - fk_case.csv.benefit_group_code → SupportType rules=1 confidence=0.95
+    field → WorkSupport (group); any value → ActivitySupport (type)
+  - fk_payment.csv.payment_benefit_type → SupportType rules=1 confidence=0.86
+    field → WorkSupport (group); any value → ActivitySupport (type)
+  - fk_period_benefit_decision.csv.period_benefit_type → SupportType rules=1 confidence=0.95
+    field → WorkSupport (group); any value → ActivitySupport (type)
+
+Unmatched fields:
+  No unmatched fields found.

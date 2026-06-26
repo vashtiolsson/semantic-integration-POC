@@ -1,0 +1,73 @@
+================================================================
+SupportType field mapping reasoner
+================================================================
+
+File: af_activity_report.csv
+  No primary SupportType fields found.
+
+File: af_benefit_type_decision.csv
+  Primary SupportType mapping fields:
+    - benefit_type → target=SupportType.source_value, confidence=0.95, role=primary_mapping_field
+      matched values: activity support
+      reason: column name matches SupportType pattern 'benefit_type' (weight=0.8); sample values match known SupportType values (ratio=1.0, value_score=0.18); values appear low-cardinality/categorical; role=primary_mapping_field: field is an approved primary SupportType source field; value resolution is handled by approved mapping rules
+
+File: af_job_seeker_status.csv
+  No primary SupportType fields found.
+
+File: csn_applied_period.csv
+  No primary SupportType fields found.
+  Context/evidence fields:
+    - loan_applied confidence=0.04, role=context_field, why=field is useful context, but too broad for final SupportType mapping
+
+File: csn_approved_amounts.csv
+  Primary SupportType mapping fields:
+    - amount_type_code → target=SupportType.source_value, confidence=0.95, role=primary_mapping_field
+      description field: amount_type_label
+      matched values: grundb, grundl
+      reason: column name matches SupportType pattern 'amount_type_code' (weight=0.76); sample values match known SupportType values (ratio=1.0, value_score=0.18); values appear low-cardinality/categorical; role=primary_mapping_field: field is an approved primary SupportType source field; value resolution is handled by approved mapping rules
+  Context/evidence fields:
+    - amount_type_label confidence=0.37, role=descriptor_field, why=field looks like a label or description field
+
+File: csn_approved_period.csv
+  No primary SupportType fields found.
+
+File: csn_grant_decision.csv
+  Primary SupportType mapping fields:
+    - grant_code → target=SupportType.source_value, confidence=0.95, role=primary_mapping_field
+      matched values: grundb
+      reason: column name matches SupportType pattern 'grant_code' (weight=0.74); sample values match known SupportType values (ratio=1.0, value_score=0.18); values appear low-cardinality/categorical; role=primary_mapping_field: field is an approved primary SupportType source field; value resolution is handled by approved mapping rules
+  Context/evidence fields:
+    - amount_type_label confidence=0.37, role=descriptor_field, why=field looks like a label or description field
+
+File: csn_study_support_case.csv
+  Primary SupportType mapping fields:
+    - support_type → target=SupportType.source_value, confidence=0.95, role=primary_mapping_field
+      matched values: student_grant, student_loan
+      reason: column name matches SupportType pattern 'support_type' (weight=0.82); sample values match known SupportType values (ratio=1.0, value_score=0.18); values appear low-cardinality/categorical; role=primary_mapping_field: field is an approved primary SupportType source field; value resolution is handled by approved mapping rules
+  Context/evidence fields:
+    - support_form_code confidence=0.72, role=context_field, why=field is useful context, but too broad for final SupportType mapping
+    - support_form_label confidence=0.09, role=descriptor_field, why=field looks like a label or description field
+    - case_status confidence=0.04, role=evidence_field, why=field may support interpretation, but should not drive final SupportType mapping
+
+File: fk_activity_support_details.csv
+  No primary SupportType fields found.
+  Context/evidence fields:
+    - measure_code confidence=0.04, role=context_field, why=field is useful context, but too broad for final SupportType mapping
+    - measure_description confidence=0.0, role=descriptor_field, why=field looks like a label or description field
+
+File: fk_case.csv
+  Primary SupportType mapping fields:
+    - benefit_group_code → target=SupportType.source_value, confidence=0.95, role=primary_mapping_field
+      matched values: fk:as
+      reason: column name matches SupportType pattern 'benefit_group_code' (weight=0.78); sample values match known SupportType values (ratio=1.0, value_score=0.18); values appear low-cardinality/categorical; role=primary_mapping_field: field is an approved primary SupportType source field; value resolution is handled by approved mapping rules
+
+File: fk_payment.csv
+  Primary SupportType mapping fields:
+    - payment_benefit_type → target=SupportType.source_value, confidence=0.86, role=primary_mapping_field
+      reason: column name matches SupportType pattern 'payment_benefit_type' (weight=0.82); values appear low-cardinality/categorical; role=primary_mapping_field: field is an approved primary SupportType source field; value resolution is handled by approved mapping rules
+
+File: fk_period_benefit_decision.csv
+  Primary SupportType mapping fields:
+    - period_benefit_type → target=SupportType.source_value, confidence=0.95, role=primary_mapping_field
+      matched values: activity support
+      reason: column name matches SupportType pattern 'benefit_type' (weight=0.8); sample values match known SupportType values (ratio=0.96, value_score=0.18); values appear low-cardinality/categorical; role=primary_mapping_field: field is an approved primary SupportType source field; value resolution is handled by approved mapping rules

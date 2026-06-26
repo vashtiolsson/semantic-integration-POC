@@ -1,0 +1,562 @@
+========================================================================
+  SupportType Pipeline
+========================================================================
+  Person ID : 20000421-1234
+  Data dir  : /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/data/synthetic
+
+  Stages covered:
+    Reasoner    — score CSV columns, accept candidate fields
+    Matcher     — verify accepted fields have approved mapping rules
+    Transformer — apply rules, create SupportType objects
+    Response    — serialise final output
+
+========================================================================
+  REASONER
+========================================================================
+  Scans every CSV column available for this person and scores it.
+  Columns that reach the acceptance threshold are forwarded to the
+  Matcher. Everything else is recorded but discarded.
+
+  Person ID  : 20000421-1234
+  Data dir   : /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/data/synthetic
+[REASONER] Scanning folder: /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/data/synthetic
+[REASONER] Looking for person_id: 20000421-1234
+[REASONER] CSV files found: 12
+[REASONER] Reading file: af_activity_report.csv
+[REASONER] Rows for person in af_activity_report.csv: 4
+[REASONER] Reading file: af_benefit_type_decision.csv
+[REASONER] Rows for person in af_benefit_type_decision.csv: 1
+[REASONER] ACCEPTED: af_benefit_type_decision.csv.benefit_type confidence=0.95 role=primary_mapping_field
+[REASONER] Reading file: af_job_seeker_status.csv
+[REASONER] Rows for person in af_job_seeker_status.csv: 1
+[REASONER] Reading file: csn_applied_period.csv
+[REASONER] Rows for person in csn_applied_period.csv: 1
+[REASONER] CONTEXT: csn_applied_period.csv.loan_applied confidence=0.04 role=context_field
+[REASONER] Reading file: csn_approved_amounts.csv
+[REASONER] Rows for person in csn_approved_amounts.csv: 2
+[REASONER] ACCEPTED: csn_approved_amounts.csv.amount_type_code confidence=0.95 role=primary_mapping_field
+[REASONER] CONTEXT: csn_approved_amounts.csv.amount_type_label confidence=0.37 role=descriptor_field
+[REASONER] Reading file: csn_approved_period.csv
+[REASONER] Rows for person in csn_approved_period.csv: 1
+[REASONER] Reading file: csn_grant_decision.csv
+[REASONER] Rows for person in csn_grant_decision.csv: 1
+[REASONER] ACCEPTED: csn_grant_decision.csv.grant_code confidence=0.95 role=primary_mapping_field
+[REASONER] CONTEXT: csn_grant_decision.csv.amount_type_label confidence=0.37 role=descriptor_field
+[REASONER] Reading file: csn_study_support_case.csv
+[REASONER] Rows for person in csn_study_support_case.csv: 1
+[REASONER] ACCEPTED: csn_study_support_case.csv.support_type confidence=0.95 role=primary_mapping_field
+[REASONER] CONTEXT: csn_study_support_case.csv.support_form_code confidence=0.72 role=context_field
+[REASONER] CONTEXT: csn_study_support_case.csv.support_form_label confidence=0.09 role=descriptor_field
+[REASONER] CONTEXT: csn_study_support_case.csv.case_status confidence=0.04 role=evidence_field
+[REASONER] Reading file: fk_activity_support_details.csv
+[REASONER] Rows for person in fk_activity_support_details.csv: 1
+[REASONER] CONTEXT: fk_activity_support_details.csv.measure_code confidence=0.04 role=context_field
+[REASONER] CONTEXT: fk_activity_support_details.csv.measure_description confidence=0.0 role=descriptor_field
+[REASONER] Reading file: fk_case.csv
+[REASONER] Rows for person in fk_case.csv: 1
+[REASONER] ACCEPTED: fk_case.csv.benefit_group_code confidence=0.95 role=primary_mapping_field
+[REASONER] Reading file: fk_payment.csv
+[REASONER] Rows for person in fk_payment.csv: 4
+[REASONER] ACCEPTED: fk_payment.csv.payment_benefit_type confidence=0.86 role=primary_mapping_field
+[REASONER] Reading file: fk_period_benefit_decision.csv
+[REASONER] Rows for person in fk_period_benefit_decision.csv: 1
+[REASONER] ACCEPTED: fk_period_benefit_decision.csv.period_benefit_type confidence=0.95 role=primary_mapping_field
+[REASONER] Finished. Accepted fields: 7
+[REASONER] Review fields: 0
+[REASONER] Context/evidence fields: 8
+[REASONER] Rejected fields: 57
+
+  ── Summary ──
+      Files scanned          : ?
+      Columns evaluated      : ?
+      Accepted (primary)     : 7
+      Sent for review        : 0
+      Context fields kept    : 8
+      Rejected               : 57
+
+  ── Accepted fields  →  forwarded to Matcher ──
+
+      File                   af_benefit_type_decision.csv
+      Column                 benefit_type
+      Role                   primary_mapping_field
+      Score                  0.95
+      Rationale              column name matches SupportType pattern 'benefit_type' (weight=0.8);
+sample values match known SupportType values (ratio=1.0,
+value_score=0.18); values appear low-cardinality/categorical;
+role=primary_mapping_field: field is an approved primary SupportType
+source field; value resolution is handled by approved mapping rules
+
+      File                   csn_approved_amounts.csv
+      Column                 amount_type_code
+      Role                   primary_mapping_field
+      Score                  0.95
+      Rationale              column name matches SupportType pattern 'amount_type_code'
+(weight=0.76); sample values match known SupportType values
+(ratio=1.0, value_score=0.18); values appear low-
+cardinality/categorical; role=primary_mapping_field: field is an
+approved primary SupportType source field; value resolution is handled
+by approved mapping rules
+
+      File                   csn_grant_decision.csv
+      Column                 grant_code
+      Role                   primary_mapping_field
+      Score                  0.95
+      Rationale              column name matches SupportType pattern 'grant_code' (weight=0.74);
+sample values match known SupportType values (ratio=1.0,
+value_score=0.18); values appear low-cardinality/categorical;
+role=primary_mapping_field: field is an approved primary SupportType
+source field; value resolution is handled by approved mapping rules
+
+      File                   csn_study_support_case.csv
+      Column                 support_type
+      Role                   primary_mapping_field
+      Score                  0.95
+      Rationale              column name matches SupportType pattern 'support_type' (weight=0.82);
+sample values match known SupportType values (ratio=1.0,
+value_score=0.18); values appear low-cardinality/categorical;
+role=primary_mapping_field: field is an approved primary SupportType
+source field; value resolution is handled by approved mapping rules
+
+      File                   fk_case.csv
+      Column                 benefit_group_code
+      Role                   primary_mapping_field
+      Score                  0.95
+      Rationale              column name matches SupportType pattern 'benefit_group_code'
+(weight=0.78); sample values match known SupportType values
+(ratio=1.0, value_score=0.18); values appear low-
+cardinality/categorical; role=primary_mapping_field: field is an
+approved primary SupportType source field; value resolution is handled
+by approved mapping rules
+
+      File                   fk_payment.csv
+      Column                 payment_benefit_type
+      Role                   primary_mapping_field
+      Score                  0.86
+      Rationale              column name matches SupportType pattern 'payment_benefit_type'
+(weight=0.82); values appear low-cardinality/categorical;
+role=primary_mapping_field: field is an approved primary SupportType
+source field; value resolution is handled by approved mapping rules
+
+      File                   fk_period_benefit_decision.csv
+      Column                 period_benefit_type
+      Role                   primary_mapping_field
+      Score                  0.95
+      Rationale              column name matches SupportType pattern 'benefit_type' (weight=0.8);
+sample values match known SupportType values (ratio=1.0,
+value_score=0.18); values appear low-cardinality/categorical;
+role=primary_mapping_field: field is an approved primary SupportType
+source field; value resolution is handled by approved mapping rules
+
+  ── Review fields  →  flagged for human review, not forwarded ──
+      (none)
+
+  ── Context fields  →  kept for downstream enrichment, not mapped ──
+      csn_applied_period.csv.loan_applied
+      csn_approved_amounts.csv.amount_type_label
+      csn_grant_decision.csv.amount_type_label
+      csn_study_support_case.csv.support_form_code
+      csn_study_support_case.csv.support_form_label
+      csn_study_support_case.csv.case_status
+      fk_activity_support_details.csv.measure_code
+      fk_activity_support_details.csv.measure_description
+
+  ── Rejected fields  →  scored too low, discarded ──
+      af_activity_report.csv.personal_id  score=0.0
+      af_activity_report.csv.report_month  score=0.04
+      af_activity_report.csv.status_code  score=0.04
+      af_activity_report.csv.latest_submission_date  score=0.04
+      af_benefit_type_decision.csv.personal_id  score=0.0
+      af_benefit_type_decision.csv.scope_pct  score=0.04
+      af_benefit_type_decision.csv.decision_from  score=0.04
+      af_benefit_type_decision.csv.decision_to  score=0.04
+      af_job_seeker_status.csv.personal_id  score=0.0
+      af_job_seeker_status.csv.registered  score=0.04
+      af_job_seeker_status.csv.category  score=0.04
+      af_job_seeker_status.csv.scope_pct  score=0.04
+      af_job_seeker_status.csv.registered_date  score=0.04
+      af_job_seeker_status.csv.unemployment_fund  score=0.04
+      csn_applied_period.csv.personal_id  score=0.0
+      csn_applied_period.csv.applied_from  score=0.04
+      csn_applied_period.csv.applied_to  score=0.04
+      csn_applied_period.csv.applied_scope_pct  score=0.04
+      csn_approved_amounts.csv.personal_id  score=0.0
+      csn_approved_amounts.csv.amount_per_week_sek  score=0.04
+      csn_approved_amounts.csv.total_amount_sek  score=0.0
+      csn_approved_period.csv.personal_id  score=0.0
+      csn_approved_period.csv.start_week  score=0.04
+      csn_approved_period.csv.end_week  score=0.04
+      csn_approved_period.csv.study_pace_pct  score=0.04
+      csn_approved_period.csv.total_amount_sek  score=0.0
+      csn_grant_decision.csv.personal_id  score=0.0
+      csn_grant_decision.csv.case_number  score=0.04
+      csn_grant_decision.csv.amount_per_week_sek  score=0.04
+      csn_grant_decision.csv.total_amount_sek  score=0.0
+      csn_study_support_case.csv.personal_id  score=0.0
+      csn_study_support_case.csv.case_number  score=0.04
+      fk_activity_support_details.csv.personal_id  score=0.0
+      fk_activity_support_details.csv.case_id  score=0.0
+      fk_case.csv.personal_id  score=0.0
+      fk_case.csv.case_id  score=0.0
+      fk_case.csv.opened_date  score=0.04
+      fk_case.csv.active  score=0.04
+      fk_case.csv.rejected  score=0.04
+      fk_payment.csv.personal_id  score=0.0
+      fk_payment.csv.case_id  score=0.0
+      fk_payment.csv.payment_status  score=0.04
+      fk_payment.csv.payment_date  score=0.04
+      fk_payment.csv.period  score=0.04
+      fk_payment.csv.payment_type  score=0.04
+      fk_payment.csv.gross_sek  score=0.04
+      fk_payment.csv.tax_withheld_sek  score=0.0
+      fk_payment.csv.net_sek  score=0.04
+      fk_period_benefit_decision.csv.personal_id  score=0.0
+      fk_period_benefit_decision.csv.case_id  score=0.0
+      fk_period_benefit_decision.csv.periodicity  score=0.04
+      fk_period_benefit_decision.csv.gross_amount_sek  score=0.0
+      fk_period_benefit_decision.csv.coordinated_gross_amount_sek  score=0.04
+      fk_period_benefit_decision.csv.scope_pct  score=0.04
+      fk_period_benefit_decision.csv.decision_from  score=0.04
+      fk_period_benefit_decision.csv.decision_to  score=0.04
+      fk_period_benefit_decision.csv.waiting_period  score=0.04
+
+========================================================================
+  MATCHER
+========================================================================
+  Checks every Reasoner-accepted field against the approved mapping
+  rules in src/semantic_specification/mappings.json. Only fields with an
+  approved rule are forwarded to the Transformer.
+
+  Mapping rules loaded: 7
+  Reasoner fields to match: 7
+
+  ── Summary ──
+      Reasoner fields checked : 7
+      Matched (→ Transformer) : 7
+      Unmatched (→ review)    : 0
+      Mapping rules available : 7
+
+  ── Matched fields  →  approved rule found, forwarding to Transformer ──
+
+      Field                  af_benefit_type_decision.csv.benefit_type
+      Rule ID                af.benefit_type.activity_support
+      Confidence             0.95
+      Resolution             field → WorkSupport; any value → ActivitySupport
+
+      Field                  csn_approved_amounts.csv.amount_type_code
+      Rule ID                csn.approved_amounts.amount_type
+      Confidence             0.95
+      Resolution             field → StudySupport; mapped: grundb → StudyGrant, grundl → StudyLoan
+
+      Field                  csn_grant_decision.csv.grant_code
+      Rule ID                csn.grant_decision.grant_code
+      Confidence             0.95
+      Resolution             field → StudySupport; mapped: grundb → StudyGrant, grundl → StudyLoan
+
+      Field                  csn_study_support_case.csv.support_type
+      Rule ID                csn.study_case.support_type
+      Confidence             0.95
+      Resolution             field → StudySupport; mapped: student_grant → StudyGrant, study_grant → StudyGrant, grant → StudyGrant, student_loan → StudyLoan, study_loan → StudyLoan, loan → StudyLoan
+
+      Field                  fk_case.csv.benefit_group_code
+      Rule ID                fk.case.activity_support
+      Confidence             0.95
+      Resolution             field → WorkSupport; any value → ActivitySupport
+
+      Field                  fk_payment.csv.payment_benefit_type
+      Rule ID                fk.payment.activity_support
+      Confidence             0.86
+      Resolution             field → WorkSupport; any value → ActivitySupport
+
+      Field                  fk_period_benefit_decision.csv.period_benefit_type
+      Rule ID                fk.period_decision.activity_support
+      Confidence             0.95
+      Resolution             field → WorkSupport; any value → ActivitySupport
+
+  ── Unmatched fields  →  no approved rule, flagged for manual review ──
+      (none)
+
+------------------------------------------------------------------------
+  NOTE — Why the counts differ between stages
+------------------------------------------------------------------------
+  The Reasoner counts COLUMNS (one per CSV column that scored high
+  enough). The Matcher counts RULES (one per column). The Transformer
+  counts OBJECTS (one per rule × matching row — so if a person has
+  two rows in the same file, or a rule with value_scope=mapped fires
+  on two different values in the same file, the object count grows).
+
+  Rules with value_scope=mapped (one rule → N possible objects):
+    csn_approved_amounts.csv.amount_type_code  →  ['grundb', 'grundl']
+    csn_grant_decision.csv.grant_code  →  ['grundb', 'grundl']
+    csn_study_support_case.csv.support_type  →  ['student_grant', 'study_grant', 'grant', 'student_loan', 'study_loan', 'loan']
+
+------------------------------------------------------------------------
+
+========================================================================
+  TRANSFORMER
+========================================================================
+  Reads raw CSV rows for this person, applies each approved mapping
+  rule, and creates validated SupportType Pydantic objects. Each
+  object maps a raw source value to a standardised ontology concept.
+
+  Person ID : 20000421-1234
+  Data dir  : /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/data/synthetic
+
+  Rules passed to Transformer : 7
+
+[TRANSFORMER] Starting SupportType transformation
+[TRANSFORMER] Person ID: 20000421-1234
+[TRANSFORMER] Data directory: /Users/vashti.ow/Desktop/thesis/phase 2/thesis-final/semantic-integration-pipeline/semantic-integration-thesis/data/synthetic
+[TRANSFORMER] Using matcher-approved mappings
+[TRANSFORMER] SupportType rules received: 7
+[TRANSFORMER] Source files to transform: 7
+[TRANSFORMER] Reading file: af_benefit_type_decision.csv
+[TRANSFORMER] Found row for person in af_benefit_type_decision.csv, row 0
+[TRANSFORMER] Created SupportType: 'Activity support' -> ActivitySupport
+[TRANSFORMER] Reading file: csn_approved_amounts.csv
+[TRANSFORMER] Found row for person in csn_approved_amounts.csv, row 0
+[TRANSFORMER] Created SupportType: 'GRUNDB' -> StudyGrant
+[TRANSFORMER] Found row for person in csn_approved_amounts.csv, row 1
+[TRANSFORMER] Created SupportType: 'GRUNDL' -> StudyLoan
+[TRANSFORMER] Reading file: csn_grant_decision.csv
+[TRANSFORMER] Found row for person in csn_grant_decision.csv, row 0
+[TRANSFORMER] Created SupportType: 'GRUNDB' -> StudyGrant
+[TRANSFORMER] Reading file: csn_study_support_case.csv
+[TRANSFORMER] Found row for person in csn_study_support_case.csv, row 0
+[TRANSFORMER] Created SupportType: 'student_grant' -> StudyGrant
+[TRANSFORMER] Reading file: fk_case.csv
+[TRANSFORMER] Found row for person in fk_case.csv, row 0
+[TRANSFORMER] Created SupportType: 'FK:AS' -> ActivitySupport
+[TRANSFORMER] Reading file: fk_payment.csv
+[TRANSFORMER] Found row for person in fk_payment.csv, row 0
+[TRANSFORMER] Created SupportType: 'DAG' -> ActivitySupport
+[TRANSFORMER] Found row for person in fk_payment.csv, row 1
+[TRANSFORMER] Duplicate resolved SupportType skipped: fk_payment.csv.payment_benefit_type='DAG' -> ActivitySupport
+[TRANSFORMER] Found row for person in fk_payment.csv, row 2
+[TRANSFORMER] Duplicate resolved SupportType skipped: fk_payment.csv.payment_benefit_type='DAG' -> ActivitySupport
+[TRANSFORMER] Found row for person in fk_payment.csv, row 3
+[TRANSFORMER] Duplicate resolved SupportType skipped: fk_payment.csv.payment_benefit_type='DAG' -> ActivitySupport
+[TRANSFORMER] Reading file: fk_period_benefit_decision.csv
+[TRANSFORMER] Found row for person in fk_period_benefit_decision.csv, row 0
+[TRANSFORMER] Created SupportType: 'Activity support' -> ActivitySupport
+[TRANSFORMER] Finished. Created 8 SupportType object(s).
+
+  ── SupportType objects created ──
+
+      Object #1
+      support_type           ActivitySupport
+      support_group          WorkSupport
+      source_value           Activity support
+      source_file            af_benefit_type_decision.csv
+      source_field           benefit_type
+      source_record_id       row0
+      mapping_rule_id        af.benefit_type.activity_support
+      mapping_rationale      AF benefit type decisions describe the type of labour-market benefit.
+The field itself places the record in WorkSupport. Any value in this
+field is evidence for ActivitySupport — no value-level disambiguation
+is required.
+
+      Object #2
+      support_type           StudyGrant
+      support_group          StudySupport
+      source_value           GRUNDB
+      source_file            csn_approved_amounts.csv
+      source_field           amount_type_code
+      source_record_id       row0
+      mapping_rule_id        csn.approved_amounts.amount_type
+      mapping_rationale      CSN approved amounts are divided by amount type. The field places the
+record in StudySupport. GRUNDB represents the grant component and maps
+to StudyGrant; GRUNDL represents the loan component and maps to
+StudyLoan.
+
+      Object #3
+      support_type           StudyLoan
+      support_group          StudySupport
+      source_value           GRUNDL
+      source_file            csn_approved_amounts.csv
+      source_field           amount_type_code
+      source_record_id       row1
+      mapping_rule_id        csn.approved_amounts.amount_type
+      mapping_rationale      CSN approved amounts are divided by amount type. The field places the
+record in StudySupport. GRUNDB represents the grant component and maps
+to StudyGrant; GRUNDL represents the loan component and maps to
+StudyLoan.
+
+      Object #4
+      support_type           StudyGrant
+      support_group          StudySupport
+      source_value           GRUNDB
+      source_file            csn_grant_decision.csv
+      source_field           grant_code
+      source_record_id       row0
+      mapping_rule_id        csn.grant_decision.grant_code
+      mapping_rationale      CSN grant decision records use grant codes to identify the study-
+support component. The field places the record in StudySupport. GRUNDB
+maps to StudyGrant and GRUNDL maps to StudyLoan.
+
+      Object #5
+      support_type           StudyGrant
+      support_group          StudySupport
+      source_value           student_grant
+      source_file            csn_study_support_case.csv
+      source_field           support_type
+      source_record_id       row0
+      mapping_rule_id        csn.study_case.support_type
+      mapping_rationale      CSN study support cases explicitly describe the type of study support.
+The field places the record in StudySupport. The raw value determines
+the specific type: grant-like values map to StudyGrant, loan-like
+values map to StudyLoan.
+
+      Object #6
+      support_type           ActivitySupport
+      support_group          WorkSupport
+      source_value           FK:AS
+      source_file            fk_case.csv
+      source_field           benefit_group_code
+      source_record_id       case_id:FK-AS-20250000
+      mapping_rule_id        fk.case.activity_support
+      mapping_rationale      All records in fk_case.csv represent FK activity support cases. The
+field itself places the record in WorkSupport. Any value in
+benefit_group_code is interpreted as evidence for ActivitySupport.
+
+      Object #7
+      support_type           ActivitySupport
+      support_group          WorkSupport
+      source_value           DAG
+      source_file            fk_payment.csv
+      source_field           payment_benefit_type
+      source_record_id       case_id:FK-AS-20250000
+      mapping_rule_id        fk.payment.activity_support
+      mapping_rationale      FK payment records identify the benefit type connected to the payment.
+The field places the record in WorkSupport. Any activity support value
+maps to ActivitySupport.
+
+      Object #8
+      support_type           ActivitySupport
+      support_group          WorkSupport
+      source_value           Activity support
+      source_file            fk_period_benefit_decision.csv
+      source_field           period_benefit_type
+      source_record_id       case_id:FK-AS-20250000
+      mapping_rule_id        fk.period_decision.activity_support
+      mapping_rationale      FK period benefit decisions identify the specific benefit type. The
+field places the record in WorkSupport. Any activity support value
+maps to ActivitySupport.
+
+  ── Objects per source file ──
+      af_benefit_type_decision.csv                  1 object(s)
+      csn_approved_amounts.csv                      2 object(s)  ← 2 rows matched
+      csn_grant_decision.csv                        1 object(s)
+      csn_study_support_case.csv                    1 object(s)
+      fk_case.csv                                   1 object(s)
+      fk_payment.csv                                1 object(s)
+      fk_period_benefit_decision.csv                1 object(s)
+
+  Total SupportType objects: 8
+  (7 rules passed in, 8 objects produced — +1 because 1 extra row(s) matched in the source data)
+
+========================================================================
+  RESPONSE  (serialised output)
+========================================================================
+  Clean JSON payload that would be returned by the pipeline
+  to the calling service.
+
+{
+  "concept": "SupportType",
+  "resolved_count": 8,
+  "support_types": [
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "Activity support",
+      "source_description": null,
+      "source_field": "benefit_type",
+      "source_file": "af_benefit_type_decision.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "af.benefit_type.activity_support",
+      "mapping_rationale": "AF benefit type decisions describe the type of labour-market benefit. The field itself places the record in WorkSupport. Any value in this field is evidence for ActivitySupport — no value-level disambiguation is required."
+    },
+    {
+      "support_type": "StudyGrant",
+      "support_group": "StudySupport",
+      "source_value": "GRUNDB",
+      "source_description": null,
+      "source_field": "amount_type_code",
+      "source_file": "csn_approved_amounts.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "csn.approved_amounts.amount_type",
+      "mapping_rationale": "CSN approved amounts are divided by amount type. The field places the record in StudySupport. GRUNDB represents the grant component and maps to StudyGrant; GRUNDL represents the loan component and maps to StudyLoan."
+    },
+    {
+      "support_type": "StudyLoan",
+      "support_group": "StudySupport",
+      "source_value": "GRUNDL",
+      "source_description": null,
+      "source_field": "amount_type_code",
+      "source_file": "csn_approved_amounts.csv",
+      "source_record_id": "row1",
+      "mapping_rule_id": "csn.approved_amounts.amount_type",
+      "mapping_rationale": "CSN approved amounts are divided by amount type. The field places the record in StudySupport. GRUNDB represents the grant component and maps to StudyGrant; GRUNDL represents the loan component and maps to StudyLoan."
+    },
+    {
+      "support_type": "StudyGrant",
+      "support_group": "StudySupport",
+      "source_value": "GRUNDB",
+      "source_description": null,
+      "source_field": "grant_code",
+      "source_file": "csn_grant_decision.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "csn.grant_decision.grant_code",
+      "mapping_rationale": "CSN grant decision records use grant codes to identify the study-support component. The field places the record in StudySupport. GRUNDB maps to StudyGrant and GRUNDL maps to StudyLoan."
+    },
+    {
+      "support_type": "StudyGrant",
+      "support_group": "StudySupport",
+      "source_value": "student_grant",
+      "source_description": null,
+      "source_field": "support_type",
+      "source_file": "csn_study_support_case.csv",
+      "source_record_id": "row0",
+      "mapping_rule_id": "csn.study_case.support_type",
+      "mapping_rationale": "CSN study support cases explicitly describe the type of study support. The field places the record in StudySupport. The raw value determines the specific type: grant-like values map to StudyGrant, loan-like values map to StudyLoan."
+    },
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "FK:AS",
+      "source_description": null,
+      "source_field": "benefit_group_code",
+      "source_file": "fk_case.csv",
+      "source_record_id": "case_id:FK-AS-20250000",
+      "mapping_rule_id": "fk.case.activity_support",
+      "mapping_rationale": "All records in fk_case.csv represent FK activity support cases. The field itself places the record in WorkSupport. Any value in benefit_group_code is interpreted as evidence for ActivitySupport."
+    },
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "DAG",
+      "source_description": null,
+      "source_field": "payment_benefit_type",
+      "source_file": "fk_payment.csv",
+      "source_record_id": "case_id:FK-AS-20250000",
+      "mapping_rule_id": "fk.payment.activity_support",
+      "mapping_rationale": "FK payment records identify the benefit type connected to the payment. The field places the record in WorkSupport. Any activity support value maps to ActivitySupport."
+    },
+    {
+      "support_type": "ActivitySupport",
+      "support_group": "WorkSupport",
+      "source_value": "Activity support",
+      "source_description": null,
+      "source_field": "period_benefit_type",
+      "source_file": "fk_period_benefit_decision.csv",
+      "source_record_id": "case_id:FK-AS-20250000",
+      "mapping_rule_id": "fk.period_decision.activity_support",
+      "mapping_rationale": "FK period benefit decisions identify the specific benefit type. The field places the record in WorkSupport. Any activity support value maps to ActivitySupport."
+    }
+  ]
+}
+
+========================================================================
+  PIPELINE COMPLETE
+========================================================================
+  Person ID           : 20000421-1234
+  SupportType objects : 8

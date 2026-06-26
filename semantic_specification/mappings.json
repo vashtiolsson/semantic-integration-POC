@@ -1,0 +1,104 @@
+{
+  "concept": "SupportType",
+  "ontology_iri": "http://uva.thesis/ontologies/income#SupportType",
+  "description": "Maps source fields to the SupportGroup concept (field-level) and source values to the SupportType concept (value-level). Each rule identifies the group a source field belongs to, and either a fixed default type (value_scope: any) or an explicit value map (value_scope: mapped) for resolving the specific support type.",
+  "version": "0.2.0",
+  "rules": [
+    {
+      "id": "af.benefit_type.activity_support",
+      "source_file": "af_benefit_type_decision.csv",
+      "source_field": "benefit_type",
+      "source_value_field": "benefit_type",
+      "target_class": "SupportType",
+      "target_property": "support_type",
+      "target_group": "WorkSupport",
+      "value_scope": "any",
+      "default_type": "ActivitySupport",
+      "rationale": "AF benefit type decisions describe the type of labour-market benefit. The field itself places the record in WorkSupport. Any value in this field is evidence for ActivitySupport — no value-level disambiguation is required."
+    },
+    {
+      "id": "fk.case.activity_support",
+      "source_file": "fk_case.csv",
+      "source_field": "benefit_group_code",
+      "target_class": "SupportType",
+      "target_property": "support_type",
+      "target_group": "WorkSupport",
+      "value_scope": "any",
+      "default_type": "ActivitySupport",
+      "rationale": "All records in fk_case.csv represent FK activity support cases. The field itself places the record in WorkSupport. Any value in benefit_group_code is interpreted as evidence for ActivitySupport."
+    },
+    {
+      "id": "fk.payment.activity_support",
+      "source_file": "fk_payment.csv",
+      "source_field": "payment_benefit_type",
+      "source_value_field": "payment_benefit_type",
+      "target_class": "SupportType",
+      "target_property": "support_type",
+      "target_group": "WorkSupport",
+      "value_scope": "any",
+      "default_type": "ActivitySupport",
+      "rationale": "The presence of the payment_benefit_type field in fk_payment.csv is sufficient to classify the record as ActivitySupport under WorkSupport. The actual value (e.g. DAG) is not evaluated. The field existing in this file is the signal."
+    },
+    {
+      "id": "fk.period_decision.activity_support",
+      "source_file": "fk_period_benefit_decision.csv",
+      "source_field": "period_benefit_type",
+      "source_value_field": "period_benefit_type",
+      "target_class": "SupportType",
+      "target_property": "support_type",
+      "target_group": "WorkSupport",
+      "value_scope": "any",
+      "default_type": "ActivitySupport",
+      "rationale": "FK period benefit decisions identify the specific benefit type. The field places the record in WorkSupport. Any activity support value maps to ActivitySupport."
+    },
+    {
+      "id": "csn.study_case.support_type",
+      "source_file": "csn_study_support_case.csv",
+      "source_field": "support_type",
+      "source_value_field": "support_type",
+      "target_class": "SupportType",
+      "target_property": "support_type",
+      "target_group": "StudySupport",
+      "value_scope": "mapped",
+      "value_map": {
+        "student_grant": "StudyGrant",
+        "study_grant": "StudyGrant",
+        "grant": "StudyGrant",
+        "student_loan": "StudyLoan",
+        "study_loan": "StudyLoan",
+        "loan": "StudyLoan"
+      },
+      "rationale": "CSN study support cases explicitly describe the type of study support. The field places the record in StudySupport. The raw value determines the specific type: grant-like values map to StudyGrant, loan-like values map to StudyLoan."
+    },
+    {
+      "id": "csn.grant_decision.grant_code",
+      "source_file": "csn_grant_decision.csv",
+      "source_field": "grant_code",
+      "source_value_field": "grant_code",
+      "target_class": "SupportType",
+      "target_property": "support_type",
+      "target_group": "StudySupport",
+      "value_scope": "mapped",
+      "value_map": {
+        "GRUNDB": "StudyGrant",
+        "GRUNDL": "StudyLoan"
+      },
+      "rationale": "CSN grant decision records use grant codes to identify the study-support component. The field places the record in StudySupport. GRUNDB maps to StudyGrant and GRUNDL maps to StudyLoan."
+    },
+    {
+      "id": "csn.approved_amounts.amount_type",
+      "source_file": "csn_approved_amounts.csv",
+      "source_field": "amount_type_code",
+      "source_value_field": "amount_type_code",
+      "target_class": "SupportType",
+      "target_property": "support_type",
+      "target_group": "StudySupport",
+      "value_scope": "mapped",
+      "value_map": {
+        "GRUNDB": "StudyGrant",
+        "GRUNDL": "StudyLoan"
+      },
+      "rationale": "CSN approved amounts are divided by amount type. The field places the record in StudySupport. GRUNDB represents the grant component and maps to StudyGrant; GRUNDL represents the loan component and maps to StudyLoan."
+    }
+  ]
+}

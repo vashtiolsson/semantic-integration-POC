@@ -1,0 +1,18 @@
+personal_id,case_number,support_type,support_form_code,support_form_label,case_status
+20000421-1234,1,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+20000421-1234,16,student_loan,GRUND,Student finance for studies in Sweden,Initiated
+19910112-2824,2,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19670114-4657,3,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19670114-4657,17,student_loan,GRUND,Student finance for studies in Sweden,Initiated
+19710705-1488,4,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19800816-5557,5,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19860129-2674,6,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+20010524-7201,7,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+20020528-2169,8,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19880507-1916,9,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19841018-6168,10,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19630522-8517,11,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19740605-3266,12,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+20020519-1771,13,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19650916-1188,14,student_grant,GRUND,Student finance for studies in Sweden,Initiated
+19860322-6038,15,student_grant,GRUND,Student finance for studies in Sweden,Initiated
